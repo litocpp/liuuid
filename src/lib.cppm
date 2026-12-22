@@ -25,7 +25,7 @@ enum class Variant
     Microsoft,
     Future
 };
-class Uuid : public DefaultInClass<Uuid, Clone> {
+class Uuid : public Clone::Members<Uuid> {
     array<u8, 16> bytes_ {};
     explicit Uuid(array<u8, 16> bytes): bytes_(rstd::move(bytes)) {}
     auto format(bool hyphenated) const -> String {
@@ -151,5 +151,5 @@ struct Impl<fmt::Display, liuuid::ParseError> : ImplBase<liuuid::ParseError> {
 template<>
 struct Impl<fmt::Debug, liuuid::ParseError> : Impl<fmt::Display, liuuid::ParseError> {};
 template<>
-struct Impl<error::Error, liuuid::ParseError> : DefaultInImpl<error::Error, liuuid::ParseError> {};
+struct Impl<error::Error, liuuid::ParseError> {};
 } // namespace rstd
