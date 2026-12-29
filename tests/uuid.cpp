@@ -35,6 +35,7 @@ TEST(Uuid, RejectsMalformedText) {
     auto error = Uuid::parse_str(invalid[3]).unwrap_err();
     EXPECT_EQ(error.kind, liuuid::ParseErrorKind::Separator);
     EXPECT_EQ(error.offset, usize(8));
+    EXPECT_TRUE(rstd::as<rstd::error::Error>(error).source().is_none());
 }
 TEST(Uuid, OwnsBytesWithoutChangingVersion) {
     array<u8, 16> bytes {};
@@ -45,6 +46,9 @@ TEST(Uuid, OwnsBytesWithoutChangingVersion) {
     auto value       = Uuid::from_bytes(bytes);
     EXPECT_EQ(value.simple().as_str(), "ab00000000001200fe000000000000cd"_str);
     EXPECT_TRUE(value == value.clone());
+    Uuid copy;
+    copy.clone_from(value);
+    EXPECT_TRUE(copy == value);
     EXPECT_TRUE(Uuid::from_bytes(value.as_bytes()) == value);
     EXPECT_TRUE(Uuid::parse_str(value.hyphenated().as_str()).unwrap() == value);
     EXPECT_EQ(Uuid().simple().as_str(), "00000000000000000000000000000000"_str);

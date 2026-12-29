@@ -25,7 +25,7 @@ enum class Variant
     Microsoft,
     Future
 };
-class Uuid : public Clone::Members<Uuid> {
+class Uuid {
     array<u8, 16> bytes_ {};
     explicit Uuid(array<u8, 16> bytes): bytes_(rstd::move(bytes)) {}
     auto format(bool hyphenated) const -> String {
@@ -111,6 +111,7 @@ public:
     auto simple() const -> String { return format(false); }
     auto hyphenated() const -> String { return format(true); }
     auto clone() const -> Uuid { return *this; }
+    void clone_from(const Uuid& source) { *this = source; }
     auto operator==(const Uuid& other) const -> bool {
         for (usize i {}; i < usize(16); ++i)
             if (bytes_[i] != other.bytes_[i]) return false;
@@ -151,5 +152,7 @@ struct Impl<fmt::Display, liuuid::ParseError> : ImplBase<liuuid::ParseError> {
 template<>
 struct Impl<fmt::Debug, liuuid::ParseError> : Impl<fmt::Display, liuuid::ParseError> {};
 template<>
-struct Impl<error::Error, liuuid::ParseError> {};
+struct Impl<error::Error, liuuid::ParseError> : ImplBase<liuuid::ParseError> {
+    auto source() const noexcept -> Option<error::ErrorRef> { return None(); }
+};
 } // namespace rstd

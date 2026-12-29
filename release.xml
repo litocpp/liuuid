@@ -1,3 +1,11 @@
+<release version="0.1.1" date="2026-12-29">
+  <description>
+    <ul>
+      <li>Keep Uuid cloning and ParseError compatible with both published and newer rstd trait APIs.</li>
+      <li>Publish liuuid through GitHub Actions using OIDC and attach provenance to the package archive.</li>
+    </ul>
+  </description>
+</release>
 <release version="0.1.0" date="2026-11-17">
   <description>
     <ul>
