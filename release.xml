@@ -1,3 +1,10 @@
+<release version="0.1.2" date="2027-01-02">
+  <description>
+    <ul>
+      <li>Enable safety checks and match the UUID URN prefix using a bounded byte slice.</li>
+    </ul>
+  </description>
+</release>
 <release version="0.1.1" date="2026-12-29">
   <description>
     <ul>
