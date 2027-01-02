@@ -60,14 +60,14 @@ public:
             start = usize(1);
             text  = input.get(start, usize(37)).unwrap();
         } else if (input.len() == usize(45)) {
-            constexpr char prefix[] = "urn:uuid:";
-            for (usize i {}; i < usize(9); ++i) {
+            const auto prefix = "urn:uuid:"_str.as_bytes();
+            for (usize i {}; i < prefix.len(); ++i) {
                 auto byte = input.as_bytes()[i].to_primitive();
                 if (byte >= 'A' && byte <= 'Z') byte += 'a' - 'A';
-                if (byte != static_cast<unsigned char>(prefix[i.to_primitive()]))
+                if (byte != prefix[i].to_primitive())
                     return Err(ParseError { ParseErrorKind::Wrapper, i });
             }
-            start = usize(9);
+            start = prefix.len();
             text  = input.get(start, input.len()).unwrap();
         } else if (input.len() != usize(32) && input.len() != usize(36)) {
             return Err(ParseError { ParseErrorKind::Length, input.len() });
